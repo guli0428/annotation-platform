@@ -64,6 +64,8 @@ def create_app():
         db.session.rollback()
         return jsonify({'error': 'Internal server error'}), 500
 
+
+    print(app.url_map)
     return app
 
 

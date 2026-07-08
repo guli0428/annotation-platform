@@ -57,7 +57,13 @@ const routes = [
         path: '/my-annotations',
         name: 'MyAnnotations',
         component: () => import(/* webpackChunkName: "my-annotations" */ '@/views/MyAnnotations.vue')
-      }
+      },
+      {
+        path: '/quality',
+        name: 'Quality',
+        component: () => import('@/views/QualityDashboard.vue'),
+        meta: { requiresAuth: true }
+ }
     ]
   }
 ]

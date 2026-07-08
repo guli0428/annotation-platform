@@ -4,6 +4,7 @@ from services.data_service import DataService
 from services.auth_service import AuthService
 from models import User, RawData, AnnotationTask, Annotation, SystemLog
 from sqlalchemy import or_
+from utils.db import db  # ← 加这行
 import csv
 import json
 import hashlib
@@ -11,7 +12,7 @@ import io
 from datetime import datetime
 from utils.logger import log_action
 
-data_bp = Blueprint('data', __name__)
+data_bp = Blueprint('data', __name__, url_prefix='/data')
 
 
 def get_current_user_role():
@@ -320,3 +321,137 @@ def import_data():
 
     except Exception as e:
         return jsonify({'error': f'Failed to parse file: {str(e)}'}), 400
+@data_bp.route('/quality/stats', methods=['GET'])
+@jwt_required()
+def get_quality_stats():
+    """获取数据质量统计（真实数据）"""
+    from sqlalchemy import func
+    from datetime import datetime, timedelta
+    
+    # 1. 总数据量
+    total = RawData.query.count()
+    
+    # 2. 各状态数据量
+    pending = RawData.query.filter_by(status='pending').count()
+    assigned = RawData.query.filter_by(status='assigned').count()
+    annotated = RawData.query.filter_by(status='annotated').count()
+    cleaned = RawData.query.filter_by(status='cleaned').count()
+    
+    # 3. 质量指标
+    # 短文本（内容少于50字）
+    short_text = RawData.query.filter(func.length(RawData.content) < 50).count()
+    
+    # 重复数据（按标题分组计数 > 1）
+    duplicate_count = db.session.query(RawData.title).group_by(RawData.title).having(func.count() > 1).count()
+    
+    # 4. 近7天数据趋势
+    daily_stats = []
+    for i in range(7, -1, -1):
+        day = datetime.now() - timedelta(days=i)
+        day_count = RawData.query.filter(
+            func.date(RawData.created_at) == day.date()
+        ).count()
+        daily_stats.append({
+            'date': day.strftime('%Y-%m-%d'),
+            'count': day_count
+        })
+    
+    return jsonify({
+        'total': total,
+        'cleaned': cleaned,
+        'short_text': short_text,
+        'duplicates': duplicate_count,
+        'status_distribution': {
+            'pending': pending,
+            'assigned': assigned,
+            'annotated': annotated,
+            'cleaned': cleaned
+        },
+        'daily_trend': daily_stats
+    })
+from sqlalchemy import text  # 在文件顶部确保有这行
+
+@data_bp.route('/quality/clean', methods=['POST'])
+@jwt_required()
+def run_clean():
+    """执行数据清洗（分批处理版）"""
+    if get_current_user_role() != 'admin':
+        return jsonify({'error': 'Admin access required'}), 403
+    
+    from sqlalchemy import func
+    
+    before_count = RawData.query.count()
+    
+    try:
+        # 1. 删除短文本
+        short_deleted = RawData.query.filter(
+            func.length(RawData.content) < 50
+        ).delete(synchronize_session=False)
+        print(f'删除短文本: {short_deleted} 条')
+        
+        # 2. 删除空标题
+        empty_deleted = RawData.query.filter(
+            func.length(RawData.title) < 2
+        ).delete(synchronize_session=False)
+        print(f'删除空标题: {empty_deleted} 条')
+        
+        # 3. 标记所有 pending/annotated 为 cleaned
+        updated = RawData.query.filter(
+            RawData.status.in_(['pending', 'annotated'])
+        ).update(
+            {RawData.status: 'cleaned'},
+            synchronize_session=False
+        )
+        print(f'标记清洗: {updated} 条')
+        
+        # 4. 分批删除重复数据（使用 text() 包裹）
+        duplicate_deleted = 0
+        
+        while True:
+            # 找出一个重复标题
+            result = db.session.execute(text("""
+                SELECT title FROM raw_data 
+                GROUP BY title 
+                HAVING COUNT(*) > 1 
+                LIMIT 1
+            """)).fetchone()
+            
+            if not result:
+                break
+            
+            title = result[0]
+            
+            # 删除该标题下除了 ID 最小以外的所有记录
+            deleted = db.session.execute(text("""
+                DELETE FROM raw_data 
+                WHERE title = :title 
+                AND id != (
+                    SELECT min_id FROM (
+                        SELECT MIN(id) as min_id FROM raw_data WHERE title = :title
+                    ) AS t
+                )
+            """), {"title": title})
+            
+            duplicate_deleted += deleted.rowcount
+            db.session.commit()
+            
+            print(f'删除重复标题 "{title}": {deleted.rowcount} 条')
+        
+        db.session.commit()
+        
+        after_count = RawData.query.count()
+        
+        return jsonify({
+            'message': '清洗完成！',
+            'before_count': before_count,
+            'after_count': after_count,
+            'removed_count': before_count - after_count,
+            'short_text_removed': short_deleted,
+            'empty_title_removed': empty_deleted,
+            'duplicate_removed': duplicate_deleted
+        }), 200
+        
+    except Exception as e:
+        db.session.rollback()
+        print('清洗报错:', str(e))
+        return jsonify({'error': str(e)}), 500

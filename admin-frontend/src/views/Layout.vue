@@ -14,7 +14,11 @@
         <el-menu-item index="/dashboard">
           <span>仪表盘</span>
         </el-menu-item>
-        
+
+        <el-menu-item index="/quality">
+          <span>📊 数据质量中心</span>
+        </el-menu-item>
+
         <template v-if="userInfo.role === 'admin'">
           <el-menu-item index="/users">
             <span>用户管理</span>
@@ -32,7 +36,7 @@
             <span>操作日志</span>
           </el-menu-item>
         </template>
-        
+
         <template v-else>
           <el-menu-item index="/my-tasks">
             <span>我的任务</span>
@@ -46,6 +50,7 @@
         </template>
       </el-menu>
     </el-aside>
+
     <el-container>
       <el-header class="header">
         <div class="header-left">
@@ -58,7 +63,7 @@
               <el-tag size="small" :type="userInfo.role === 'admin' ? 'danger' : 'success'" style="margin-left: 8px;">
                 {{ userInfo.role === 'admin' ? '管理员' : '标注员' }}
               </el-tag>
-              <el-icon><arrow-down /></el-icon>
+              <el-icon><ArrowDown /></el-icon>
             </span>
             <template #dropdown>
               <el-dropdown-menu>
@@ -68,6 +73,7 @@
           </el-dropdown>
         </div>
       </el-header>
+
       <el-main class="main-content">
         <router-view />
       </el-main>
@@ -96,7 +102,8 @@ const pageTitle = computed(() => {
     '/logs': '操作日志',
     '/my-tasks': '我的任务',
     '/annotate': '标注工作台',
-    '/my-annotations': '我的标注'
+    '/my-annotations': '我的标注',
+    '/quality': '数据质量中心'
   }
   return titles[route.path] || '标注系统'
 })
@@ -139,6 +146,7 @@ const handleCommand = (command) => {
   align-items: center;
   background-color: #fff;
   box-shadow: 0 1px 4px rgba(0,21,41,.08);
+  padding: 0 20px;
 }
 
 .page-title {
