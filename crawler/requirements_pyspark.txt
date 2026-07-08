@@ -1,0 +1,2 @@
+pyspark>=3.4.0
+mysql-connector-j>=8.0.33

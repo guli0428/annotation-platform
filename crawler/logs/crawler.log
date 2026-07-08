@@ -1,0 +1,671 @@
+2026-07-06 22:26:54 [scrapy.utils.log] INFO: Scrapy 2.16.0 started (bot: crawler)
+2026-07-06 22:26:54 [scrapy.utils.log] INFO: Versions:
+{'lxml': '6.1.1',
+ 'libxml2': '2.11.9',
+ 'cssselect': '1.4.0',
+ 'parsel': '1.11.0',
+ 'w3lib': '2.4.1',
+ 'Twisted': '26.4.0',
+ 'Python': '3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 '
+           '64 bit (AMD64)]',
+ 'pyOpenSSL': '26.3.0 (OpenSSL 4.0.1 9 Jun 2026)',
+ 'cryptography': '49.0.0',
+ 'Platform': 'Windows-11-10.0.26200-SP0'}
+2026-07-06 22:26:54 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-07-06 22:26:54 [scrapy.extensions.telnet] INFO: Telnet Password: 223c3ec51bc5c4bc
+2026-07-06 22:26:54 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.logcount.LogCount',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.feedexport.FeedExporter',
+ 'scrapy.extensions.logstats.LogStats']
+2026-07-06 22:26:54 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'crawler',
+ 'CONCURRENT_REQUESTS': 2,
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 2,
+ 'DOWNLOAD_DELAY': 3,
+ 'LOG_FILE': 'logs/crawler.log',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'spiders',
+ 'SPIDER_MODULES': ['spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}
+2026-07-06 22:26:56 [py.warnings] WARNING: D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\settings\__init__.py:215: ScrapyDeprecationWarning: The CONCURRENT_REQUESTS_PER_IP setting is deprecated, use CONCURRENT_REQUESTS_PER_DOMAIN instead.
+  return int(self.get(name, default))
+
+2026-07-06 22:26:56 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-07-06 22:26:56 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.start.StartSpiderMiddleware',
+ 'scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-07-06 22:26:56 [asyncio] ERROR: Task exception was never retrieved
+future: <Task finished name='Task-1' coro=<AsyncCrawlerRunner._crawl_and_track() done, defined at D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py:572> exception=ModuleNotFoundError("No module named 'crawler'")>
+Traceback (most recent call last):
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py", line 576, in _crawl_and_track
+    await crawler.crawl_async(*args, **kwargs)
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py", line 221, in crawl_async
+    self.engine = self._create_engine()
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py", line 234, in _create_engine
+    return ExecutionEngine(self, lambda _: self.stop_async())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\engine.py", line 149, in __init__
+    self.scraper: Scraper = Scraper(crawler)
+                            ^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\scraper.py", line 111, in __init__
+    self.itemproc: ItemPipelineManager = itemproc_cls.from_crawler(crawler)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\middleware.py", line 89, in from_crawler
+    mwlist = cls._get_mwlist_from_settings(crawler.settings)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\pipelines\__init__.py", line 37, in _get_mwlist_from_settings
+    settings.get_component_priority_dict_with_base("ITEM_PIPELINES")
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\settings\__init__.py", line 386, in get_component_priority_dict_with_base
+    override = {normalize_key(k): v for k, v in (self[name] or {}).items()}
+                ^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\settings\__init__.py", line 372, in normalize_key
+    loaded_key = load_object(key)
+                 ^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\utils\misc.py", line 81, in load_object
+    mod = import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\31269\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1381, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1354, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1304, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1381, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1354, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1318, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'crawler'
+2026-07-06 22:30:18 [scrapy.utils.log] INFO: Scrapy 2.16.0 started (bot: crawler)
+2026-07-06 22:30:18 [scrapy.utils.log] INFO: Versions:
+{'lxml': '6.1.1',
+ 'libxml2': '2.11.9',
+ 'cssselect': '1.4.0',
+ 'parsel': '1.11.0',
+ 'w3lib': '2.4.1',
+ 'Twisted': '26.4.0',
+ 'Python': '3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 '
+           '64 bit (AMD64)]',
+ 'pyOpenSSL': '26.3.0 (OpenSSL 4.0.1 9 Jun 2026)',
+ 'cryptography': '49.0.0',
+ 'Platform': 'Windows-11-10.0.26200-SP0'}
+2026-07-06 22:30:18 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-07-06 22:30:18 [scrapy.extensions.telnet] INFO: Telnet Password: 0dbf2ce2692866fa
+2026-07-06 22:30:18 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.logcount.LogCount',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.feedexport.FeedExporter',
+ 'scrapy.extensions.logstats.LogStats']
+2026-07-06 22:30:18 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'crawler',
+ 'CONCURRENT_REQUESTS': 2,
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 2,
+ 'DOWNLOAD_DELAY': 3,
+ 'LOG_FILE': 'logs/crawler.log',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'spiders',
+ 'SPIDER_MODULES': ['spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}
+2026-07-06 22:30:19 [py.warnings] WARNING: D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\settings\__init__.py:215: ScrapyDeprecationWarning: The CONCURRENT_REQUESTS_PER_IP setting is deprecated, use CONCURRENT_REQUESTS_PER_DOMAIN instead.
+  return int(self.get(name, default))
+
+2026-07-06 22:30:19 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-07-06 22:30:19 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.start.StartSpiderMiddleware',
+ 'scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-07-06 22:30:19 [asyncio] ERROR: Task exception was never retrieved
+future: <Task finished name='Task-1' coro=<AsyncCrawlerRunner._crawl_and_track() done, defined at D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py:572> exception=ModuleNotFoundError("No module named 'crawler'")>
+Traceback (most recent call last):
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py", line 576, in _crawl_and_track
+    await crawler.crawl_async(*args, **kwargs)
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py", line 221, in crawl_async
+    self.engine = self._create_engine()
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py", line 234, in _create_engine
+    return ExecutionEngine(self, lambda _: self.stop_async())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\engine.py", line 149, in __init__
+    self.scraper: Scraper = Scraper(crawler)
+                            ^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\scraper.py", line 111, in __init__
+    self.itemproc: ItemPipelineManager = itemproc_cls.from_crawler(crawler)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\middleware.py", line 89, in from_crawler
+    mwlist = cls._get_mwlist_from_settings(crawler.settings)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\pipelines\__init__.py", line 37, in _get_mwlist_from_settings
+    settings.get_component_priority_dict_with_base("ITEM_PIPELINES")
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\settings\__init__.py", line 386, in get_component_priority_dict_with_base
+    override = {normalize_key(k): v for k, v in (self[name] or {}).items()}
+                ^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\settings\__init__.py", line 372, in normalize_key
+    loaded_key = load_object(key)
+                 ^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\utils\misc.py", line 81, in load_object
+    mod = import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\31269\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1381, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1354, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1304, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1381, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1354, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1318, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'crawler'
+2026-07-06 22:30:38 [scrapy.utils.log] INFO: Scrapy 2.16.0 started (bot: crawler)
+2026-07-06 22:30:38 [scrapy.utils.log] INFO: Versions:
+{'lxml': '6.1.1',
+ 'libxml2': '2.11.9',
+ 'cssselect': '1.4.0',
+ 'parsel': '1.11.0',
+ 'w3lib': '2.4.1',
+ 'Twisted': '26.4.0',
+ 'Python': '3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 '
+           '64 bit (AMD64)]',
+ 'pyOpenSSL': '26.3.0 (OpenSSL 4.0.1 9 Jun 2026)',
+ 'cryptography': '49.0.0',
+ 'Platform': 'Windows-11-10.0.26200-SP0'}
+2026-07-06 22:30:38 [scrapy.crawler] DEBUG: Using AsyncCrawlerProcess
+2026-07-06 22:30:38 [asyncio] DEBUG: Using selector: SelectSelector
+2026-07-06 22:30:38 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-07-06 22:30:38 [scrapy.utils.log] DEBUG: Using reactor: twisted.internet.asyncioreactor.AsyncioSelectorReactor
+2026-07-06 22:30:38 [scrapy.utils.log] DEBUG: Using asyncio event loop: asyncio.windows_events._WindowsSelectorEventLoop
+2026-07-06 22:30:38 [scrapy.extensions.telnet] INFO: Telnet Password: 8103eb096e9e69dd
+2026-07-06 22:30:38 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.logcount.LogCount',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.feedexport.FeedExporter',
+ 'scrapy.extensions.logstats.LogStats']
+2026-07-06 22:30:38 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'crawler',
+ 'CONCURRENT_REQUESTS': 2,
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 2,
+ 'DOWNLOAD_DELAY': 3,
+ 'LOG_FILE': 'logs/crawler.log',
+ 'NEWSPIDER_MODULE': 'spiders',
+ 'SPIDER_MODULES': ['spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}
+2026-07-06 22:30:39 [py.warnings] WARNING: D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\settings\__init__.py:215: ScrapyDeprecationWarning: The CONCURRENT_REQUESTS_PER_IP setting is deprecated, use CONCURRENT_REQUESTS_PER_DOMAIN instead.
+  return int(self.get(name, default))
+
+2026-07-06 22:30:40 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-07-06 22:30:40 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.start.StartSpiderMiddleware',
+ 'scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-07-06 22:30:40 [asyncio] ERROR: Task exception was never retrieved
+future: <Task finished name='Task-1' coro=<AsyncCrawlerRunner._crawl_and_track() done, defined at D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py:572> exception=ModuleNotFoundError("No module named 'crawler'")>
+Traceback (most recent call last):
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py", line 576, in _crawl_and_track
+    await crawler.crawl_async(*args, **kwargs)
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py", line 221, in crawl_async
+    self.engine = self._create_engine()
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py", line 234, in _create_engine
+    return ExecutionEngine(self, lambda _: self.stop_async())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\engine.py", line 149, in __init__
+    self.scraper: Scraper = Scraper(crawler)
+                            ^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\scraper.py", line 111, in __init__
+    self.itemproc: ItemPipelineManager = itemproc_cls.from_crawler(crawler)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\middleware.py", line 89, in from_crawler
+    mwlist = cls._get_mwlist_from_settings(crawler.settings)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\pipelines\__init__.py", line 37, in _get_mwlist_from_settings
+    settings.get_component_priority_dict_with_base("ITEM_PIPELINES")
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\settings\__init__.py", line 386, in get_component_priority_dict_with_base
+    override = {normalize_key(k): v for k, v in (self[name] or {}).items()}
+                ^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\settings\__init__.py", line 372, in normalize_key
+    loaded_key = load_object(key)
+                 ^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\utils\misc.py", line 81, in load_object
+    mod = import_module(module)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\31269\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1381, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1354, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1304, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1381, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1354, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1318, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'crawler'
+2026-07-06 22:31:18 [scrapy.utils.log] INFO: Scrapy 2.16.0 started (bot: crawler)
+2026-07-06 22:31:19 [scrapy.utils.log] INFO: Versions:
+{'lxml': '6.1.1',
+ 'libxml2': '2.11.9',
+ 'cssselect': '1.4.0',
+ 'parsel': '1.11.0',
+ 'w3lib': '2.4.1',
+ 'Twisted': '26.4.0',
+ 'Python': '3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 '
+           '64 bit (AMD64)]',
+ 'pyOpenSSL': '26.3.0 (OpenSSL 4.0.1 9 Jun 2026)',
+ 'cryptography': '49.0.0',
+ 'Platform': 'Windows-11-10.0.26200-SP0'}
+2026-07-06 22:31:19 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-07-06 22:31:19 [scrapy.extensions.telnet] INFO: Telnet Password: 8235aa717ff2d969
+2026-07-06 22:31:19 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.logcount.LogCount',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.feedexport.FeedExporter',
+ 'scrapy.extensions.logstats.LogStats']
+2026-07-06 22:31:19 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'crawler',
+ 'CONCURRENT_REQUESTS': 2,
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 2,
+ 'DOWNLOAD_DELAY': 3,
+ 'LOG_FILE': 'logs/crawler.log',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'spiders',
+ 'SPIDER_MODULES': ['spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}
+2026-07-06 22:31:20 [py.warnings] WARNING: D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\settings\__init__.py:215: ScrapyDeprecationWarning: The CONCURRENT_REQUESTS_PER_IP setting is deprecated, use CONCURRENT_REQUESTS_PER_DOMAIN instead.
+  return int(self.get(name, default))
+
+2026-07-06 22:31:20 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-07-06 22:31:20 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.start.StartSpiderMiddleware',
+ 'scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-07-06 22:31:20 [scrapy.middleware] INFO: Enabled item pipelines:
+['pipelines.CsvExportPipeline']
+2026-07-06 22:31:20 [py.warnings] WARNING: D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\pipelines\__init__.py:49: ScrapyDeprecationWarning: CsvExportPipeline.process_item() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_item)
+
+2026-07-06 22:31:20 [scrapy.core.engine] INFO: Spider opened
+2026-07-06 22:31:20 [py.warnings] WARNING: D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\settings\__init__.py:215: ScrapyDeprecationWarning: The CONCURRENT_REQUESTS_PER_IP setting is deprecated, use CONCURRENT_REQUESTS_PER_DOMAIN instead.
+  return int(self.get(name, default))
+
+2026-07-06 22:31:20 [scrapy.core.engine] INFO: Closing spider (shutdown)
+2026-07-06 22:31:20 [scrapy.core.engine] ERROR: Scraper close failure
+Traceback (most recent call last):
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py", line 222, in crawl_async
+    await self.engine.open_spider_async()
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\engine.py", line 542, in open_spider_async
+    if hasattr(scheduler, "open") and (d := scheduler.open(self.crawler.spider)):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\scheduler.py", line 349, in open
+    self.mqs: ScrapyPriorityQueue = self._mq()
+                                    ^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\scheduler.py", line 450, in _mq
+    return build_from_crawler(
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\utils\misc.py", line 211, in build_from_crawler
+    instance = objcls.from_crawler(crawler, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\pqueues.py", line 313, in from_crawler
+    return cls(
+           ^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\pqueues.py", line 331, in __init__
+    raise ValueError(
+ValueError: "<class 'scrapy.pqueues.DownloaderAwarePriorityQueue'>" does not support CONCURRENT_REQUESTS_PER_IP
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\engine.py", line 629, in close_spider_async
+    await self.scraper.close_spider_async()
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\scraper.py", line 194, in close_spider_async
+    raise RuntimeError("Scraper slot not assigned")
+RuntimeError: Scraper slot not assigned
+2026-07-06 22:31:20 [scrapy.core.engine] ERROR: Scheduler close failure
+Traceback (most recent call last):
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py", line 222, in crawl_async
+    await self.engine.open_spider_async()
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\engine.py", line 542, in open_spider_async
+    if hasattr(scheduler, "open") and (d := scheduler.open(self.crawler.spider)):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\scheduler.py", line 349, in open
+    self.mqs: ScrapyPriorityQueue = self._mq()
+                                    ^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\scheduler.py", line 450, in _mq
+    return build_from_crawler(
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\utils\misc.py", line 211, in build_from_crawler
+    instance = objcls.from_crawler(crawler, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\pqueues.py", line 313, in from_crawler
+    return cls(
+           ^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\pqueues.py", line 331, in __init__
+    raise ValueError(
+ValueError: "<class 'scrapy.pqueues.DownloaderAwarePriorityQueue'>" does not support CONCURRENT_REQUESTS_PER_IP
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\engine.py", line 637, in close_spider_async
+    if (d := self._slot.scheduler.close(reason)) is not None:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\scheduler.py", line 358, in close
+    if self.dqs is not None:
+       ^^^^^^^^
+AttributeError: 'Scheduler' object has no attribute 'dqs'
+2026-07-06 22:31:20 [scrapy.utils.signal] ERROR: Error caught on signal handler: <bound method CoreStats.spider_closed of <scrapy.extensions.corestats.CoreStats object at 0x00000284A945F1D0>>
+Traceback (most recent call last):
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\utils\signal.py", line 195, in handler
+    robustApply(
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\pydispatch\robustapply.py", line 55, in robustApply
+    return receiver(*arguments, **named)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\extensions\corestats.py", line 44, in spider_closed
+    assert self.start_time is not None
+AssertionError
+2026-07-06 22:31:20 [scrapy.statscollectors] INFO: Dumping Scrapy stats:
+{'items_per_minute': None, 'responses_per_minute': None}
+2026-07-06 22:31:20 [scrapy.core.engine] INFO: Spider closed (shutdown)
+2026-07-06 22:31:20 [asyncio] ERROR: Task exception was never retrieved
+future: <Task finished name='Task-1' coro=<AsyncCrawlerRunner._crawl_and_track() done, defined at D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py:572> exception=ValueError('"<class \'scrapy.pqueues.DownloaderAwarePriorityQueue\'>" does not support CONCURRENT_REQUESTS_PER_IP')>
+Traceback (most recent call last):
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py", line 576, in _crawl_and_track
+    await crawler.crawl_async(*args, **kwargs)
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\crawler.py", line 222, in crawl_async
+    await self.engine.open_spider_async()
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\engine.py", line 542, in open_spider_async
+    if hasattr(scheduler, "open") and (d := scheduler.open(self.crawler.spider)):
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\scheduler.py", line 349, in open
+    self.mqs: ScrapyPriorityQueue = self._mq()
+                                    ^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\core\scheduler.py", line 450, in _mq
+    return build_from_crawler(
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\utils\misc.py", line 211, in build_from_crawler
+    instance = objcls.from_crawler(crawler, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\pqueues.py", line 313, in from_crawler
+    return cls(
+           ^^^^
+  File "D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\pqueues.py", line 331, in __init__
+    raise ValueError(
+ValueError: "<class 'scrapy.pqueues.DownloaderAwarePriorityQueue'>" does not support CONCURRENT_REQUESTS_PER_IP
+2026-07-06 22:32:10 [scrapy.utils.log] INFO: Scrapy 2.16.0 started (bot: crawler)
+2026-07-06 22:32:10 [scrapy.utils.log] INFO: Versions:
+{'lxml': '6.1.1',
+ 'libxml2': '2.11.9',
+ 'cssselect': '1.4.0',
+ 'parsel': '1.11.0',
+ 'w3lib': '2.4.1',
+ 'Twisted': '26.4.0',
+ 'Python': '3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 '
+           '64 bit (AMD64)]',
+ 'pyOpenSSL': '26.3.0 (OpenSSL 4.0.1 9 Jun 2026)',
+ 'cryptography': '49.0.0',
+ 'Platform': 'Windows-11-10.0.26200-SP0'}
+2026-07-06 22:32:10 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-07-06 22:32:10 [scrapy.extensions.telnet] INFO: Telnet Password: 5c9ea10d85d4c9d2
+2026-07-06 22:32:10 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.logcount.LogCount',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.feedexport.FeedExporter',
+ 'scrapy.extensions.logstats.LogStats']
+2026-07-06 22:32:10 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'crawler',
+ 'CONCURRENT_REQUESTS': 2,
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 2,
+ 'DOWNLOAD_DELAY': 3,
+ 'LOG_FILE': 'logs/crawler.log',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'spiders',
+ 'SPIDER_MODULES': ['spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}
+2026-07-06 22:32:12 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-07-06 22:32:12 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.start.StartSpiderMiddleware',
+ 'scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-07-06 22:32:12 [scrapy.middleware] INFO: Enabled item pipelines:
+['pipelines.CsvExportPipeline']
+2026-07-06 22:32:12 [py.warnings] WARNING: D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\pipelines\__init__.py:49: ScrapyDeprecationWarning: CsvExportPipeline.process_item() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_item)
+
+2026-07-06 22:32:12 [scrapy.core.engine] INFO: Spider opened
+2026-07-06 22:32:12 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-07-06 22:32:12 [scrapy.extensions.telnet] INFO: Telnet console listening on 127.0.0.1:6023
+2026-07-06 22:32:12 [scrapy.core.engine] INFO: Closing spider (finished)
+2026-07-06 22:32:12 [scrapy.statscollectors] INFO: Dumping Scrapy stats:
+{'elapsed_time_seconds': 0.0,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 7, 6, 14, 32, 12, 304814, tzinfo=datetime.timezone.utc),
+ 'items_per_minute': None,
+ 'log_count/INFO': 3,
+ 'responses_per_minute': None,
+ 'start_time': datetime.datetime(2026, 7, 6, 14, 32, 12, 301813, tzinfo=datetime.timezone.utc)}
+2026-07-06 22:32:12 [scrapy.core.engine] INFO: Spider closed (finished)
+2026-07-06 22:32:50 [scrapy.utils.log] INFO: Scrapy 2.16.0 started (bot: crawler)
+2026-07-06 22:32:50 [scrapy.utils.log] INFO: Versions:
+{'lxml': '6.1.1',
+ 'libxml2': '2.11.9',
+ 'cssselect': '1.4.0',
+ 'parsel': '1.11.0',
+ 'w3lib': '2.4.1',
+ 'Twisted': '26.4.0',
+ 'Python': '3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 '
+           '64 bit (AMD64)]',
+ 'pyOpenSSL': '26.3.0 (OpenSSL 4.0.1 9 Jun 2026)',
+ 'cryptography': '49.0.0',
+ 'Platform': 'Windows-11-10.0.26200-SP0'}
+2026-07-06 22:32:50 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-07-06 22:32:50 [scrapy.extensions.telnet] INFO: Telnet Password: d21cba8f2fa47845
+2026-07-06 22:32:50 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.logcount.LogCount',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.feedexport.FeedExporter',
+ 'scrapy.extensions.logstats.LogStats']
+2026-07-06 22:32:50 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'crawler',
+ 'CONCURRENT_REQUESTS': 2,
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 2,
+ 'DOWNLOAD_DELAY': 3,
+ 'LOG_FILE': 'logs/crawler.log',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'spiders',
+ 'SPIDER_MODULES': ['spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}
+2026-07-06 22:32:52 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-07-06 22:32:52 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.start.StartSpiderMiddleware',
+ 'scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-07-06 22:32:52 [scrapy.middleware] INFO: Enabled item pipelines:
+['pipelines.CsvExportPipeline']
+2026-07-06 22:32:52 [py.warnings] WARNING: D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\pipelines\__init__.py:49: ScrapyDeprecationWarning: CsvExportPipeline.process_item() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_item)
+
+2026-07-06 22:32:52 [scrapy.core.engine] INFO: Spider opened
+2026-07-06 22:32:52 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-07-06 22:32:52 [scrapy.extensions.telnet] INFO: Telnet console listening on 127.0.0.1:6023
+2026-07-06 22:32:52 [scrapy.core.engine] INFO: Closing spider (finished)
+2026-07-06 22:32:52 [scrapy.statscollectors] INFO: Dumping Scrapy stats:
+{'elapsed_time_seconds': 0.0,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 7, 6, 14, 32, 52, 362424, tzinfo=datetime.timezone.utc),
+ 'items_per_minute': None,
+ 'log_count/INFO': 3,
+ 'responses_per_minute': None,
+ 'start_time': datetime.datetime(2026, 7, 6, 14, 32, 52, 358747, tzinfo=datetime.timezone.utc)}
+2026-07-06 22:32:52 [scrapy.core.engine] INFO: Spider closed (finished)
+2026-07-06 22:34:02 [scrapy.utils.log] INFO: Scrapy 2.16.0 started (bot: crawler)
+2026-07-06 22:34:02 [scrapy.utils.log] INFO: Versions:
+{'lxml': '6.1.1',
+ 'libxml2': '2.11.9',
+ 'cssselect': '1.4.0',
+ 'parsel': '1.11.0',
+ 'w3lib': '2.4.1',
+ 'Twisted': '26.4.0',
+ 'Python': '3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 '
+           '64 bit (AMD64)]',
+ 'pyOpenSSL': '26.3.0 (OpenSSL 4.0.1 9 Jun 2026)',
+ 'cryptography': '49.0.0',
+ 'Platform': 'Windows-11-10.0.26200-SP0'}
+2026-07-06 22:34:02 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-07-06 22:34:02 [scrapy.extensions.telnet] INFO: Telnet Password: fafcde6f77fd62f0
+2026-07-06 22:34:02 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.logcount.LogCount',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.feedexport.FeedExporter',
+ 'scrapy.extensions.logstats.LogStats']
+2026-07-06 22:34:02 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'crawler',
+ 'CONCURRENT_REQUESTS': 2,
+ 'CONCURRENT_REQUESTS_PER_DOMAIN': 2,
+ 'DOWNLOAD_DELAY': 3,
+ 'LOG_FILE': 'logs/crawler.log',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'spiders',
+ 'SPIDER_MODULES': ['spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}
+2026-07-06 22:34:03 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-07-06 22:34:03 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.start.StartSpiderMiddleware',
+ 'scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-07-06 22:34:03 [scrapy.middleware] INFO: Enabled item pipelines:
+['pipelines.CsvExportPipeline']
+2026-07-06 22:34:03 [py.warnings] WARNING: D:\ide\annotation-platform\backend\venv\Lib\site-packages\scrapy\pipelines\__init__.py:49: ScrapyDeprecationWarning: CsvExportPipeline.process_item() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_item)
+
+2026-07-06 22:34:03 [scrapy.core.engine] INFO: Spider opened
+2026-07-06 22:34:03 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-07-06 22:34:03 [scrapy.extensions.telnet] INFO: Telnet console listening on 127.0.0.1:6023
+2026-07-06 22:34:03 [scrapy.core.engine] INFO: Closing spider (finished)
+2026-07-06 22:34:03 [scrapy.statscollectors] INFO: Dumping Scrapy stats:
+{'elapsed_time_seconds': 0.0,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 7, 6, 14, 34, 3, 814313, tzinfo=datetime.timezone.utc),
+ 'items_per_minute': None,
+ 'log_count/INFO': 3,
+ 'responses_per_minute': None,
+ 'start_time': datetime.datetime(2026, 7, 6, 14, 34, 3, 811287, tzinfo=datetime.timezone.utc)}
+2026-07-06 22:34:03 [scrapy.core.engine] INFO: Spider closed (finished)
